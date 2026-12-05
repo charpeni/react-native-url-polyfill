@@ -688,6 +688,70 @@ describe('URLSearchParams — WPT stringifier tests', () => {
 // WPT URLSearchParams.forEach() Tests
 // =============================================================================
 describe('URLSearchParams — WPT forEach tests', () => {
+  it.each([
+    [
+      'search replacement',
+      (url) => {
+        url.search = '?x=3&y=4&z=5';
+      },
+      [
+        ['a', '1'],
+        ['y', '4'],
+        ['z', '5'],
+      ],
+    ],
+    [
+      'href replacement',
+      (url) => {
+        url.href = 'https://example.com/?x=3&y=4&z=5';
+      },
+      [
+        ['a', '1'],
+        ['y', '4'],
+        ['z', '5'],
+      ],
+    ],
+    [
+      'cleared search',
+      (url) => {
+        url.search = '';
+      },
+      [['a', '1']],
+    ],
+    [
+      'appended parameter',
+      (url) => {
+        url.searchParams.append('c', '3');
+      },
+      [
+        ['a', '1'],
+        ['b', '2'],
+        ['c', '3'],
+      ],
+    ],
+    [
+      'deleted parameter',
+      (url) => {
+        url.searchParams.delete('b');
+      },
+      [['a', '1']],
+    ],
+  ])('uses the live list after %s in a callback', (_name, mutate, expected) => {
+    const url = new URL('https://example.com/?a=1&b=2');
+    const params = url.searchParams;
+    const seen = [];
+    const context = {};
+    params.forEach(function (value, key, owner) {
+      expect(this).toBe(context);
+      expect(owner).toBe(params);
+      seen.push([key, value]);
+      if (seen.length === 1) {
+        mutate(url);
+      }
+    }, context);
+    expect(seen).toEqual(expected);
+  });
+
   it('ForEach Check', () => {
     const params = new URLSearchParams('a=1&b=2&c=3');
     const keys = [];
