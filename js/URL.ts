@@ -1957,13 +1957,14 @@ export class URLSearchParams {
     ) => void,
     thisArg?: unknown,
   ): void {
-    const list = getSearchParamsInternals(this).list;
+    const internals = getSearchParamsInternals(this);
     requireArguments('URLSearchParams.forEach', arguments.length, 1);
     if (typeof callback !== 'function') {
       throw new TypeError('URLSearchParams.forEach callback must be callable');
     }
-    for (let i = 0; i < list.length; i++) {
-      Reflect.apply(callback, thisArg, [list[i][1], list[i][0], this]);
+    for (let i = 0; i < internals.list.length; i++) {
+      const [name, value] = internals.list[i];
+      Reflect.apply(callback, thisArg, [value, name, this]);
     }
   }
 
