@@ -178,6 +178,7 @@ async function runWptFile({file, search = ''}) {
     Request,
     Response,
     FormData,
+    TextEncoder,
     location: {pathname: `/url/${file}`, search},
   };
   const context = vm.createContext(sandbox, {name: file});
