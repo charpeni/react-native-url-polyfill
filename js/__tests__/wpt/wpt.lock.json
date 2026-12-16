@@ -1,10 +1,11 @@
 {
-  "revision": "ce5ca39646886a9349fc42913f843ec6e1c8a36f",
+  "revision": "61942dde23d30e9083d26d04229259ead21d09b1",
   "tests": [
     "idlharness.any.js",
     "url-constructor.any.js",
     "url-origin.any.js",
     "url-searchparams.any.js",
+    "url-setters-lone-surrogates.any.js",
     "url-setters-stripping.any.js",
     "url-setters.any.js",
     "url-statics-canparse.any.js",
